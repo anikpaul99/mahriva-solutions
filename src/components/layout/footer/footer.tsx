@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUp, Mail, Phone, MapPin } from "lucide-react";
 import { Container } from "@/components/ui";
 import { siteConfig } from "@/content/site-config";
@@ -11,7 +12,14 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="mb-4">
+            <div className="mb-4 flex items-center gap-3">
+              <Image
+                src="/images/logo/mahriva-logo.jpg"
+                alt="Mahriva Solutions"
+                width={44}
+                height={44}
+                className="rounded-[8px]"
+              />
               <span className="text-[15px] font-semibold tracking-[0.04em]">
                 MAHRIVA SOLUTIONS LIMITED
               </span>
