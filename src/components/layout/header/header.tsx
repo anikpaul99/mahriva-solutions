@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { useScrollDirection } from "@/hooks/use-scroll-direction";
 import { cn } from "@/lib/utils";
-import { Container, Button } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { NavDropdown } from "./nav-dropdown";
 import { MobileMenu } from "./mobile-menu";
 import { navItems } from "@/content/nav";
@@ -51,12 +52,17 @@ export function Header() {
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
           {navItems.map((item) =>
             item.children ? (
-              <NavDropdown key={item.label} item={item} />
+              <NavDropdown key={item.label} item={item} isScrolled={isScrolled} />
             ) : (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-[15px] font-medium text-ink-950/80 transition-colors hover:text-ink-950"
+                className={cn(
+                  "text-[15px] font-medium transition-colors",
+                  isScrolled
+                    ? "text-ink-950/80 hover:text-ink-950"
+                    : "text-white/80 hover:text-white"
+                )}
               >
                 {item.label}
               </a>
@@ -66,15 +72,19 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
-          <Button
-            as="a"
+          <a
             href="#contact"
-            size="sm"
-            className="hidden lg:inline-flex"
+            className={cn(
+              "hidden lg:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[12px] text-sm font-semibold transition-all duration-200 ease-out cursor-pointer active:scale-[0.98]",
+              isScrolled
+                ? "bg-brand-navy text-white hover:bg-brand-blue shadow-md hover:shadow-lg"
+                : "bg-white/10 text-white backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-white/30"
+            )}
           >
             Start a Project
-          </Button>
-          <MobileMenu />
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <MobileMenu isScrolled={isScrolled} />
         </div>
       </Container>
     </header>

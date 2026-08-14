@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { Section, Container, SectionHeading, IconTile, Button } from "@/components/ui";
+import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Section, Container, SectionHeading, IconTile } from "@/components/ui";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/content/site-config";
 import { cn } from "@/lib/utils";
@@ -233,9 +233,13 @@ export function Contact() {
                     )}
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full">
+                  <button
+                    type="submit"
+                    className="flex w-full items-center justify-center gap-2 rounded-[16px] bg-brand-navy px-8 py-4 text-base font-semibold text-white shadow-md transition-all duration-200 ease-out hover:bg-brand-blue hover:shadow-lg active:scale-[0.98] cursor-pointer"
+                  >
                     Send Project Request
-                  </Button>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
                 </>
               )}
             </form>

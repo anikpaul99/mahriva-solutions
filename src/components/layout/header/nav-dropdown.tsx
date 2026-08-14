@@ -7,9 +7,10 @@ import type { NavItem } from "@/types/content";
 
 interface NavDropdownProps {
   item: NavItem;
+  isScrolled?: boolean;
 }
 
-export function NavDropdown({ item }: NavDropdownProps) {
+export function NavDropdown({ item, isScrolled = false }: NavDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -28,7 +29,10 @@ export function NavDropdown({ item }: NavDropdownProps) {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex items-center gap-1 text-[15px] font-medium text-ink-950/80 transition-colors hover:text-ink-950 cursor-pointer"
+          "flex items-center gap-1 text-[15px] font-medium transition-colors cursor-pointer",
+          isScrolled
+            ? "text-ink-950/80 hover:text-ink-950"
+            : "text-white/80 hover:text-white"
         )}
         aria-expanded={isOpen}
       >
